@@ -30,12 +30,13 @@ function Invoke-Lark([string[]]$cliArgs) {
   $locMoved = $false
   if ($script:Stage -and (Test-Path $script:Stage)) { Push-Location $script:Stage; $locMoved = $true }
   try {
-  $out = (& $LarkCli @cliArgs 2>&1) | Out-String
-  $s = $out; $i = $s.IndexOf('{'); $j = $s.LastIndexOf('}')
-  if ($i -ge 0 -and $j -gt $i) {
-    try { return [pscustomobject]@{ Raw = $out; Json = ($s.Substring($i, $j - $i + 1) | ConvertFrom-Json) } } catch { }
-  }
-  return [pscustomobject]@{ Raw = $out; Json = $null }
+    $out = (& $LarkCli @cliArgs 2>&1) | Out-String
+    $s = $out; $i = $s.IndexOf('{'); $j = $s.LastIndexOf('}')
+    if ($i -ge 0 -and $j -gt $i) {
+      try { return [pscustomobject]@{ Raw = $out; Json = ($s.Substring($i, $j - $i + 1) | ConvertFrom-Json) } } catch { }
+    }
+    return [pscustomobject]@{ Raw = $out; Json = $null }
+  } finally { if ($locMoved) { Pop-Location } }
 }
 
 # ===== PHASE 0: preflight =====
@@ -150,4 +151,3 @@ finally {
   }
 }
 exit $script:ExitCode
-
