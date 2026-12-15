@@ -73,9 +73,10 @@ try {
   $p1 = Invoke-Lark @('drive','+push','--local-dir',$script:Stage,'--folder-token',$FolderToken,'--if-exists',$IfExists,'--as','user')
   $j1 = $p1.Json
   $pushOk = $false
-  if ($j1 -and $j1.summary) {
-    $pushOk = ($j1.ok -eq $true)
-    Write-Output ("PUSH_SUMMARY`tuploaded={0}`tfailed={1}`tskipped={2}`tok={3}" -f $j1.summary.uploaded, $j1.summary.failed, $j1.summary.skipped, $j1.ok)
+  $sum = $j1.summary; if (-not $sum -and $j1.data -and $j1.data.summary) { $sum = $j1.data.summary }
+  $pushOk = ($j1.ok -eq $true)
+  if ($sum) {
+    Write-Output ("PUSH_SUMMARY`tuploaded={0}`tfailed={1}`tskipped={2}`tok={3}" -f $sum.uploaded, $sum.failed, $sum.skipped, $j1.ok)
     $failedItems = @()
     if ($j1.items) { $failedItems = @($j1.items | Where-Object { $_.ok -eq $false }) }
     foreach ($it in $failedItems) { Write-Output ("FAILED_ITEM`t{0}`t{1}" -f $it.rel_path, $it.error.message) }
@@ -84,6 +85,7 @@ try {
     }
   } else {
     Write-Output $p1.Raw.Substring(0, [Math]::Min(600, $p1.Raw.Length))
+    $pushOk = ($j1.ok -eq $true)
   }
   if (-not $pushOk) { Fail "push did not fully succeed — stopping before delete/status phases (half-sync guard)"; exit $script:ExitCode }
 
