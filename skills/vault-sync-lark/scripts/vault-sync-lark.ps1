@@ -27,6 +27,9 @@ $script:ExitCode = 0
 
 function Fail([string]$msg) { Write-Output "FAIL`t$msg"; $script:ExitCode = 1 }
 function Invoke-Lark([string[]]$cliArgs) {
+  $locMoved = $false
+  if ($script:Stage -and (Test-Path $script:Stage)) { Push-Location $script:Stage; $locMoved = $true }
+  try {
   $out = (& $LarkCli @cliArgs 2>&1) | Out-String
   $s = $out; $i = $s.IndexOf('{'); $j = $s.LastIndexOf('}')
   if ($i -ge 0 -and $j -gt $i) {
@@ -52,7 +55,7 @@ try {
   # ===== PHASE 1: clean staging copy (exclusion gate: BARE directory names match any depth) =====
   Write-Output "=== PHASE 1 staging ==="
   $script:Stage = Join-Path $env:TEMP ("vault-sync-stage-" + [guid]::NewGuid().ToString('N').Substring(0,8))
-  robocopy $VaultRoot $script:Stage /E /XD @($excludeDirs) /NFL /NDL /NJH /NJS /NP | Out-Null
+  robocopy $VaultRoot $script:Stage /S /XD @($excludeDirs) /NFL /NDL /NJH /NJS /NP | Out-Null
   $rc = $LASTEXITCODE
   if ($rc -ge 8) { Fail "robocopy failed, exit=$rc"; exit $script:ExitCode }
   if ($IncludeDeletes -and $rc -gt 1) { Fail "robocopy partial failure exit=$rc — refusing to enter delete phase (missing stage files would trigger remote deletion)"; exit $script:ExitCode }

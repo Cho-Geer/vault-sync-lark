@@ -1,6 +1,6 @@
----
+﻿---
 name: vault-sync-lark
-version: 1.0.3
+version: 1.0.1
 description: "把本地 Obsidian vault（Obsidian_Vault_Workbench）增量同步到飞书云盘的一键操作：干净暂存副本（排除 .git/.mimosa/.obsidian 等违禁目录）→ drive +push 增量上传 → +status 对账报告，可选删除同步。触发：同步 vault、vault sync、飞书同步、同步知识库、vault 更新到飞书。Not for：单文件上传/覆盖（走 lark-drive +upload --file-token）、Google Drive 备份（走 dsh-asset-backup-win-google）、文档内容编辑（走 lark-doc）、首次全量迁移方案设计（走 cloud-mirror-migration-lark）。"
 ---
 
@@ -20,8 +20,7 @@ description: "把本地 Obsidian vault（Obsidian_Vault_Workbench）增量同步
 | VaultRoot | `C:\Users\USER\ZCodeProject\Obsidian_Vault_Workbench` |
 | FolderToken | `LQDhfNBOOlSIPfdQRKecFvuwnHb`（顶层 ZCodeProject-Obsidian，仅自己可见） |
 | 排除清单 | `.git .mimosa .obsidian .work .workbuddy .video_agent .v2c .tmp.drivedownload .tmp.driveupload`（.obsidian 含 TLS 证书=安全硬闸） |
-| lark-cli | `%USERPROFILE%\.dsh\profiles\desktop
-ode_modules\@larksuite\cli\bin\lark-cli.exe`（--as user） |
+| lark-cli | `%USERPROFILE%\.dsh\profiles\desktop\node_modules\@larksuite\cli\bin\lark-cli.exe`（--as user） |
 
 ## 执行
 
