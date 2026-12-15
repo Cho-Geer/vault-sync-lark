@@ -1,6 +1,6 @@
 ﻿---
 name: vault-sync-lark
-version: 1.0.2
+version: 1.0.3
 description: "把本地 Obsidian vault（Obsidian_Vault_Workbench）增量同步到飞书云盘的一键操作：干净暂存副本（排除 .git/.mimosa/.obsidian 等违禁目录）→ drive +push 增量上传 → +status 对账报告，可选删除同步。触发：同步 vault、vault sync、飞书同步、同步知识库、vault 更新到飞书。Not for：单文件上传/覆盖（走 lark-drive +upload --file-token）、Google Drive 备份（走 dsh-asset-backup-win-google）、文档内容编辑（走 lark-doc）、首次全量迁移方案设计（走 cloud-mirror-migration-lark）。"
 ---
 
